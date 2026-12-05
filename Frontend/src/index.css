@@ -1,0 +1,442 @@
+/* =========================================
+   STUDENT–TEACHER MANAGEMENT SYSTEM
+   Cyberpunk 2077 / Neo-Tokyo Theme
+========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap");
+
+:root {
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
+    color: #e2f1ff;
+    background: #06070d;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --primary: #00f0ff;
+    --primary-dark: #00b8cc;
+    --secondary: #ff0055;
+    --accent: #fcee0a;
+    --background: #06070d;
+    --surface: rgba(13, 17, 30, 0.86);
+    --surface-solid: #0d111e;
+    --surface-elevated: rgba(20, 27, 48, 0.92);
+    --text: #e2f1ff;
+    --muted: #7e92b5;
+    --border: rgba(0, 240, 255, 0.28);
+    --border-strong: rgba(0, 240, 255, 0.65);
+    --success: #00ff9f;
+    --danger: #ff2a6d;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 240, 255, 0.08);
+    --glow-primary: 0 0 12px rgba(0, 240, 255, 0.55), 0 0 24px rgba(0, 240, 255, 0.2);
+    --glow-danger: 0 0 12px rgba(255, 42, 109, 0.55), 0 0 24px rgba(255, 42, 109, 0.2);
+    --glow-success: 0 0 12px rgba(0, 255, 159, 0.45);
+    --font-display: "Orbitron", monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+::selection {
+    background: var(--secondary);
+    color: #ffffff;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #06070d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.35);
+    border-radius: 2px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary);
+    }
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--background);
+    background-image: radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.09) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(255, 0, 85, 0.09) 0%, transparent 45%), linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: var(--font-display);
+    font-size: 13px;
+}
+
+    button:active:not(:disabled) {
+        transform: translateY(1px) scale(0.99);
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+        filter: grayscale(0.6);
+    }
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================================
+   HEADINGS AND TEXT
+========================================= */
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    color: var(--text);
+    margin-top: 0;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+p {
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: text-shadow 0.2s ease, color 0.2s ease;
+}
+
+    a:hover {
+        color: #ffffff;
+        text-shadow: var(--glow-primary);
+    }
+
+/* =========================================
+   DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 100vh;
+    padding: 32px 5%;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 30px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+    .dashboard-header::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary), transparent);
+    }
+
+    .dashboard-header h1 {
+        font-size: 26px;
+        font-weight: 900;
+        margin-bottom: 6px;
+        color: #ffffff;
+        text-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+    }
+
+    .dashboard-header p {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        margin: 3px 0;
+    }
+
+    .dashboard-header button {
+        background: rgba(255, 42, 109, 0.12);
+        color: var(--danger);
+        border: 1px solid var(--danger);
+        padding: 11px 22px;
+        border-radius: 2px;
+        font-weight: 700;
+        clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+        .dashboard-header button:hover {
+            background: var(--danger);
+            color: #06070d;
+            box-shadow: var(--glow-danger);
+        }
+
+/* =========================================
+   SECTIONS AND CARDS
+========================================= */
+
+main,
+.dashboard-container > section {
+    margin-bottom: 24px;
+}
+
+.dashboard-container > section,
+.student-table-section {
+    position: relative;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .dashboard-container > section:hover,
+    .student-table-section:hover {
+        border-color: var(--border-strong);
+    }
+
+.dashboard-container h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 18px;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+}
+
+    .section-header h2 {
+        margin: 0;
+    }
+
+    .section-header button,
+    form button {
+        background: var(--primary);
+        color: #06070d;
+        border: 1px solid var(--primary);
+        padding: 11px 22px;
+        border-radius: 2px;
+        font-weight: 700;
+        clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+        .section-header button:hover,
+        form button:hover {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #06070d;
+            box-shadow: var(--glow-primary);
+        }
+
+/* =========================================
+   FORMS
+========================================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    outline: none;
+    background: rgba(6, 9, 18, 0.85);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+    input::placeholder,
+    textarea::placeholder {
+        color: rgba(126, 146, 181, 0.65);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: var(--primary);
+        background: rgba(10, 15, 28, 0.95);
+        box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.2), inset 0 0 12px rgba(0, 240, 255, 0.08);
+    }
+
+    select option {
+        background: var(--surface-solid);
+        color: var(--text);
+    }
+
+label {
+    color: var(--primary);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   STUDENT TABLE
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: rgba(6, 9, 18, 0.65);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.14);
+    font-size: 15px;
+}
+
+th {
+    background: rgba(0, 240, 255, 0.08);
+    color: var(--primary);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-strong);
+}
+
+tr {
+    transition: background 0.18s ease;
+}
+
+tbody tr:hover td {
+    background: rgba(0, 240, 255, 0.07);
+    color: #ffffff;
+}
+
+/* =========================================
+   STATUS MESSAGES
+========================================= */
+
+.error-message {
+    color: var(--danger);
+    background: rgba(255, 42, 109, 0.1);
+    border: 1px solid var(--danger);
+    border-left: 4px solid var(--danger);
+    padding: 12px 16px;
+    border-radius: 2px;
+    margin: 14px 0;
+    font-weight: 600;
+    box-shadow: 0 0 16px rgba(255, 42, 109, 0.15);
+}
+
+.success-message {
+    color: var(--success);
+    background: rgba(0, 255, 159, 0.08);
+    border: 1px solid var(--success);
+    border-left: 4px solid var(--success);
+    padding: 12px 16px;
+    border-radius: 2px;
+    margin: 14px 0;
+    font-weight: 600;
+    box-shadow: 0 0 16px rgba(0, 255, 159, 0.15);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 16px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-header h1 {
+        font-size: 21px;
+    }
+
+    .student-table-section {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .dashboard-container > section {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-header button,
+    .section-header button,
+    form button {
+        width: 100%;
+    }
+}

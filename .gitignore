@@ -1,0 +1,12 @@
+.vs/
+**/bin/
+**/obj/
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env
+**/TestResults/
+*.user
+*.suo
+
+StudentTeacher.SeleniumTests/Configuration/TestCredentials.cs
+StudentTeacher.API/*.Backup.tmp
